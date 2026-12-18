@@ -1,10 +1,25 @@
 import { Navigate, Route, Routes } from 'react-router';
+import { useCurrentUser } from './auth/current-user';
 import { SessionGate } from './auth/session-gate';
 import { AppShell } from './components/app-shell';
 import { ChangePasswordPage } from './pages/change-password-page';
 import { LoginPage } from './pages/login-page';
 import { NotFoundPage } from './pages/not-found-page';
 import { PlaceholderPage } from './pages/placeholder-page';
+import { ProfilePage } from './pages/profile-page';
+
+function AdminPage() {
+  const { data: user } = useCurrentUser();
+
+  return user?.role === 'admin' ? (
+    <PlaceholderPage
+      title="Admin"
+      description="Manage the learning platform."
+    />
+  ) : (
+    <Navigate to="/courses" replace />
+  );
+}
 
 export function App() {
   return (
@@ -41,15 +56,8 @@ export function App() {
               />
             }
           />
-          <Route
-            path="profile"
-            element={
-              <PlaceholderPage
-                title="My Profile"
-                description="Your learning journey at a glance."
-              />
-            }
-          />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>

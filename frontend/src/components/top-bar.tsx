@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router';
-import { navItems } from '../navigation';
+import { navItemsForRole } from '../navigation';
 
 interface TopBarProps {
   userInitials: string;
+  userRole: string;
   // While a password must be changed, the page links are hidden so nothing leads away from that page.
   showNavigation: boolean;
   onLogout: () => void;
@@ -26,11 +27,13 @@ function mobileLinkClass({ isActive }: { isActive: boolean }) {
 
 export function TopBar({
   userInitials,
+  userRole,
   showNavigation,
   onLogout,
   isLoggingOut,
 }: TopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navItems = navItemsForRole(userRole);
 
   return (
     <header className="glass-card sticky top-3 z-20 mx-3 px-4 py-2 md:mx-8">
