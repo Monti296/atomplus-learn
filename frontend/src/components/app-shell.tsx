@@ -22,6 +22,7 @@ export function AppShell() {
       {user && (
         <TopBar
           userInitials={initialsFor(user.name)}
+          userRole={user.role}
           showNavigation={!user.mustChangePassword}
           onLogout={() => logout.mutate()}
           isLoggingOut={logout.isPending}
